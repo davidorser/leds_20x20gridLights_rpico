@@ -40,7 +40,7 @@ This project starts from `20251126_RPICO_djoLightsGrid_v001` (copied on 2026-11-
 | Setting | Value | Why |
 |---|---|---|
 | Board | Raspberry Pi Pico W | Wi-Fi |
-| Flash Size | at least 1 MB filesystem/OTA partition | OTA needs space to stage the new image |
+| Flash Size | 2MB (Sketch: 1MB, FS: 1MB) | OTA stages the new image in the FS area; with "no FS" or a smaller FS, OTA uploads fail. This setting is stored in the IDE, not the sketch, so check it on every new PC |
 | IP/Bluetooth Stack | IPv4 Only | UDP control |
 
 **Credentials:** Wi-Fi and OTA passwords live in `secrets.h`, which is git-ignored and not committed. On a fresh checkout, copy `secrets.h.example` to `secrets.h` and fill in your values. The sketch won't compile without it.
